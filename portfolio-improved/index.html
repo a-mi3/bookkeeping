@@ -268,6 +268,58 @@ dialog::backdrop{background:#0a0e22d9}
 .dialog-image{max-height:76vh;width:auto;max-width:100%;object-fit:contain;margin:auto}
 html:has(dialog[open]){overflow:hidden}
 
+/* ---- polish layer ---- */
+html{scrollbar-color:var(--blue) var(--paper)}
+body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3,h4,.hero-sub,.chip-label b,.nav-links,.btn,.local-facts,.roles,.work-meta{font-feature-settings:"palt" 1}
+.lead,.work-intro,.about-text,.local-intro p,.local-row p,.design-item p,.service-row p,.steps p,.faq p,.tool p,.section-head>p{font-feature-settings:"palt" 1;letter-spacing:.01em}
+
+/* hero: line-by-line rise + rotating badge */
+.hero{position:relative}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
+.hero h1 .ln>span{display:inline-block;animation:lineUp 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.14s}
+.hero-sub{animation:fadeUp .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.hero-row{animation:fadeUp .9s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lineUp{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fadeUp{from{transform:translateY(22px)}to{transform:none}}
+.badge{position:absolute;right:max(0px,calc((100% - var(--max))/2));top:150px;width:clamp(120px,12vw,176px);height:auto;display:none;color:var(--blue)}
+.badge svg{display:block;width:100%;height:auto;animation:spin 26s linear infinite}
+.badge text{font-family:var(--f-display);font-size:15px;font-weight:500;fill:currentColor;letter-spacing:.04em}
+.badge::after{content:"↓";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(22px,2.4vw,34px);font-family:var(--f-display);transition:transform .3s}
+.badge:hover::after{transform:translateY(6px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:1100px){.badge{display:block}}
+
+/* marquee: filled / outlined alternation */
+.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+
+/* works count */
+.ttl sup{font-family:var(--f-mono);font-size:.34em;font-weight:400;letter-spacing:.04em;vertical-align:super;margin-left:.5em}
+
+/* grain on colour fields + hover lift */
+.work-field::before,.tool-field::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.shot-button{position:relative;z-index:1}
+.browser{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.work-field:hover .browser{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 34px 70px #00000050}
+.tool-field img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tool:hover .tool-field img{transform:translateY(-6px)}
+.text-link{background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;border-bottom:0;padding-bottom:5px;box-shadow:inset 0 -2px 0 var(--blue);transition:background-size .4s cubic-bezier(.2,.8,.2,1),color .2s}
+.text-link:hover{background-size:100% 2px;color:var(--ink);box-shadow:inset 0 -2px 0 var(--line)}
+
+/* scroll reveal (transform only: content stays visible) */
+.rv{transform:translateY(34px);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{transform:none}
+
+/* cursor label */
+.cursor-ring{display:none;align-items:center;justify-content:center;font-family:var(--f-display);font-size:10px;font-weight:500;letter-spacing:.1em;color:#fff;transition:width .25s,height .25s,margin .25s,background .25s}
+@media (hover:hover) and (pointer:fine){.cursor-ring{display:flex}}
+.cursor-ring.has-label{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--frame)}
+
+/* oversized wordmark */
+.wordmark{font-family:var(--f-display);font-weight:600;font-size:clamp(56px,19.6vw,300px);line-height:.78;letter-spacing:-.045em;color:var(--blue);text-align:center;white-space:nowrap;overflow:hidden;margin:64px 0 -.02em;padding-top:.04em;user-select:none}
+.wordmark span{display:block;transform:translateY(6%)}
+
 @media (max-width:1000px){
   .wrap{width:calc(100% - 48px)}
   .brand span{display:none}.nav-links{gap:18px;font-size:11px}
@@ -326,8 +378,9 @@ html:has(dialog[open]){overflow:hidden}
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap">
+<a class="badge" href="#works" aria-label="制作実績へ移動"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bc" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#bc" textLength="470" lengthAdjust="spacing">WEB DESIGN • EC • APPS • LINE • </textPath></text></svg></a>
 <p class="kicker mono"><b>PORTFOLIO</b><span>WEB DESIGN / EC / DEVELOPMENT</span><span>茨城県桜川市 — 全国オンライン対応</span></p>
-<h1 id="hero-title" lang="en">Appealing,<br>and <b>easy to use.</b></h1>
+<h1 id="hero-title" lang="en"><span class="ln"><span>Appealing,</span></span><span class="ln"><span>and <b>easy to use.</b></span></span></h1>
 <p class="hero-sub">魅力を伝え、使いやすさまで。</p>
 <div class="hero-row">
 <p class="lead">Web・EC制作から、業務に合う仕組みづくりまで。商品を届けるページも、毎日使う業務ツールも。目的と使う人を理解し、企画・デザインから実装・運用まで一人で担当します。</p>
@@ -335,11 +388,11 @@ html:has(dialog[open]){overflow:hidden}
 </div>
 <div class="chips-wrap">
 <ul class="chips" aria-label="制作物のカラー見本。選ぶと実績へ移動します">
-<li><a class="chip" href="#w1" style="--c:#3c246c;--i:0"><span class="chip-color"><img src="assets/uranai.webp" alt="" width="1264" height="712" fetchpriority="high"></span><span class="chip-label"><b>守護女神占い</b><span>#3C246C　深紫</span></span></a></li>
-<li><a class="chip" href="#w2" style="--c:#6c9ccc;--i:1"><span class="chip-color"><img src="assets/corporate.webp" alt="" width="1264" height="712"></span><span class="chip-label"><b>See-EN コーポレート</b><span>#6C9CCC　空</span></span></a></li>
-<li><a class="chip" href="#w3" style="--c:#8fd8b8;--i:2"><span class="chip-color"><img src="assets/ijyu.webp" alt="" width="1264" height="712"></span><span class="chip-label"><b>移住スタイル診断</b><span>#8FD8B8　ミント</span></span></a></li>
-<li><a class="chip" href="#t1" style="--c:#3e7b2a;--i:3"><span class="chip-color"><img src="assets/yasai-shipping.webp" alt="" width="485" height="983"></span><span class="chip-label"><b>やさい日和 出荷管理</b><span>#3E7B2A　若葉</span></span></a></li>
-<li><a class="chip" href="#t2" style="--c:#2b5c9e;--i:4"><span class="chip-color"><img src="assets/kakeibo.webp" alt="" width="1600" height="714"></span><span class="chip-label"><b>複式簿記Webアプリ</b><span>#2B5C9E　藍</span></span></a></li>
+<li><a class="chip" data-cursor="VIEW" href="#w1" style="--c:#3c246c;--i:0"><span class="chip-color"><img src="assets/uranai.webp" alt="" width="1264" height="712" fetchpriority="high"></span><span class="chip-label"><b>守護女神占い</b><span>#3C246C　深紫</span></span></a></li>
+<li><a class="chip" data-cursor="VIEW" href="#w2" style="--c:#6c9ccc;--i:1"><span class="chip-color"><img src="assets/corporate.webp" alt="" width="1264" height="712"></span><span class="chip-label"><b>See-EN コーポレート</b><span>#6C9CCC　空</span></span></a></li>
+<li><a class="chip" data-cursor="VIEW" href="#w3" style="--c:#8fd8b8;--i:2"><span class="chip-color"><img src="assets/ijyu.webp" alt="" width="1264" height="712"></span><span class="chip-label"><b>移住スタイル診断</b><span>#8FD8B8　ミント</span></span></a></li>
+<li><a class="chip" data-cursor="VIEW" href="#t1" style="--c:#3e7b2a;--i:3"><span class="chip-color"><img src="assets/yasai-shipping.webp" alt="" width="485" height="983"></span><span class="chip-label"><b>やさい日和 出荷管理</b><span>#3E7B2A　若葉</span></span></a></li>
+<li><a class="chip" data-cursor="VIEW" href="#t2" style="--c:#2b5c9e;--i:4"><span class="chip-color"><img src="assets/kakeibo.webp" alt="" width="1600" height="714"></span><span class="chip-label"><b>複式簿記Webアプリ</b><span>#2B5C9E　藍</span></span></a></li>
 </ul>
 <p class="chips-note mono">色見本は、制作した画面から取り出した色です。クリックで実績へ移動します。</p>
 </div>
@@ -347,43 +400,43 @@ html:has(dialog[open]){overflow:hidden}
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>WEB DESIGN ● EC ● BUSINESS APPS ● WORDPRESS ● NEXT.JS ● LINE ●</span><span>WEB DESIGN ● EC ● BUSINESS APPS ● WORDPRESS ● NEXT.JS ● LINE ●</span><span>WEB DESIGN ● EC ● BUSINESS APPS ● WORDPRESS ● NEXT.JS ● LINE ●</span><span>WEB DESIGN ● EC ● BUSINESS APPS ● WORDPRESS ● NEXT.JS ● LINE ●</span></div></div>
 
 <section class="section wrap" id="works" aria-labelledby="works-title">
-<div class="section-head"><div><span class="ttl">Works</span><h2 id="works-title">つくったものと、<br>考えたこと。</h2></div><p>見た目を整えるだけでなく、使い方や運用まで。自社サービスを中心に、実際の画面と担当内容をご紹介します。</p></div>
+<div class="section-head"><div><span class="ttl">Works<sup>(5)</sup></span><h2 id="works-title">つくったものと、<br>考えたこと。</h2></div><p>見た目を整えるだけでなく、使い方や運用まで。自社サービスを中心に、実際の画面と担当内容をご紹介します。</p></div>
 
 <article class="work" id="w1" style="--c:#3c246c;--on:#fff">
-<div class="work-field"><button class="shot-button" type="button" aria-label="守護女神占いの画面を拡大" data-caption="守護女神占い 実際の画面"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>守護女神占い</span></div><img src="assets/uranai.webp" alt="守護女神占いの実際の公開画面" width="1264" height="712" loading="lazy"></div></button><p class="work-chip mono"><i></i>#3C246C　深紫</p><span class="zoom-hint" aria-hidden="true">＋ 画面を拡大</span></div>
+<div class="work-field"><button class="shot-button" data-cursor="ZOOM" type="button" aria-label="守護女神占いの画面を拡大" data-caption="守護女神占い 実際の画面"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>守護女神占い</span></div><img src="assets/uranai.webp" alt="守護女神占いの実際の公開画面" width="1264" height="712" loading="lazy"></div></button><p class="work-chip mono"><i></i>#3C246C　深紫</p><span class="zoom-hint" aria-hidden="true">＋ 画面を拡大</span></div>
 <div class="work-body"><p class="work-meta mono"><span>WEB SERVICE / EC</span><span>自社サービス</span><span class="status">公開・運用中</span></p>
 <h3>守護女神占い<br>サービスと購入導線の整備</h3>
 <p class="work-intro">鑑定体験から商品選択・購入までを形にしたWebサービス。デジタル商品・郵送商品に対応し、サイト構成、決済、LINE連携、帳票出力まで担当しました。</p>
 <ul class="roles" aria-label="担当範囲"><li>企画・構成</li><li>デザイン・実装</li><li>EC・決済</li><li>LINE連携</li></ul>
 <details class="case-details"><summary>担当内容と工夫を見る</summary><dl><dt>つくったもの</dt><dd>WordPress／WooCommerceとNext.jsを組み合わせた鑑定サービス。購入選択ページ、デジタル商品・郵送商品・クーポン、条件に応じた鑑定結果と印刷用帳票を構築しました。</dd><dt>使う場面に合わせた対応</dt><dd>LINE内ブラウザでCookieが引き継がれない問題や、iframe埋め込み時の遷移ループを切り分けて修正。LINE LIFFを使い、LINEアプリ内から開く導線も整えました。</dd><dt>使用技術</dt><dd>WordPress / WooCommerce / Next.js / LINE LIFF</dd><!-- TODO(成果): 制作期間・商品数・月間の注文数・手作業の削減量など、公開してよい数字を <dt>成果・使われ方</dt><dd> として追加 --></dl></details>
-<a class="text-link" href="https://uranai.see-en.net/meishin-uranai/" target="_blank" rel="noopener noreferrer">公開サイトを見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></div>
+<a class="text-link" data-cursor="OPEN" href="https://uranai.see-en.net/meishin-uranai/" target="_blank" rel="noopener noreferrer">公開サイトを見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></div>
 </article>
 
 <article class="work" id="w2" style="--c:#6c9ccc;--on:#0d2236">
-<div class="work-field"><button class="shot-button" type="button" aria-label="See-EN コーポレートサイトの画面を拡大" data-caption="See-EN コーポレートサイト 実際の画面"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>See-EN コーポレートサイト</span></div><img src="assets/corporate.webp" alt="See-EN コーポレートサイトの実際の公開画面" width="1264" height="712" loading="lazy"></div></button><p class="work-chip mono"><i></i>#6C9CCC　空</p><span class="zoom-hint" aria-hidden="true">＋ 画面を拡大</span></div>
+<div class="work-field"><button class="shot-button" data-cursor="ZOOM" type="button" aria-label="See-EN コーポレートサイトの画面を拡大" data-caption="See-EN コーポレートサイト 実際の画面"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>See-EN コーポレートサイト</span></div><img src="assets/corporate.webp" alt="See-EN コーポレートサイトの実際の公開画面" width="1264" height="712" loading="lazy"></div></button><p class="work-chip mono"><i></i>#6C9CCC　空</p><span class="zoom-hint" aria-hidden="true">＋ 画面を拡大</span></div>
 <div class="work-body"><p class="work-meta mono"><span>WEB DESIGN / WORDPRESS</span><span>自社サイト</span><span class="status">公開・運用中</span></p>
 <h3>事業の内容を届ける<br>コーポレートサイト</h3>
 <p class="work-intro">事業内容の整理から、サイト構成、デザイン、ロゴ・コピー、公開後の運用まで担当。WordPressで構築し、決済機能の導入にも対応しました。</p>
 <ul class="roles" aria-label="担当範囲"><li>企画・情報設計</li><li>デザイン</li><li>WordPress構築</li><li>運用</li></ul>
 <details class="case-details"><summary>担当内容を見る</summary><dl><dt>担当範囲</dt><dd>自社の事業を紹介するページの企画・構成、デザイン、ロゴ、文章制作と実装。情報発信を続けるための公開後の更新・運用も行っています。</dd><dt>使用技術</dt><dd>WordPress / HTML / CSS</dd></dl></details>
-<a class="text-link" href="https://see-en.net/" target="_blank" rel="noopener noreferrer">公開サイトを見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></div>
+<a class="text-link" data-cursor="OPEN" href="https://see-en.net/" target="_blank" rel="noopener noreferrer">公開サイトを見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></div>
 </article>
 
 <article class="work" id="w3" style="--c:#8fd8b8;--on:#0f3a2a">
-<div class="work-field"><button class="shot-button" type="button" aria-label="移住スタイル診断の画面を拡大" data-caption="移住スタイル診断 実際の画面"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>移住スタイル診断</span></div><img src="assets/ijyu.webp" alt="移住スタイル診断の実際の公開画面" width="1264" height="712" loading="lazy"></div></button><p class="work-chip mono"><i></i>#8FD8B8　ミント</p><span class="zoom-hint" aria-hidden="true">＋ 画面を拡大</span></div>
+<div class="work-field"><button class="shot-button" data-cursor="ZOOM" type="button" aria-label="移住スタイル診断の画面を拡大" data-caption="移住スタイル診断 実際の画面"><div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>移住スタイル診断</span></div><img src="assets/ijyu.webp" alt="移住スタイル診断の実際の公開画面" width="1264" height="712" loading="lazy"></div></button><p class="work-chip mono"><i></i>#8FD8B8　ミント</p><span class="zoom-hint" aria-hidden="true">＋ 画面を拡大</span></div>
 <div class="work-body"><p class="work-meta mono"><span>WEB APP / AI</span><span class="status">公開中</span></p>
 <h3>相談のきっかけをつくる<br>移住スタイル診断</h3>
 <p class="work-intro">回答に応じて、その人に合った移住のしかたを示すWebツール。移住相談の経験をもとに、会話のきっかけとして使えるよう企画から公開まで担当しました。</p>
 <ul class="roles" aria-label="担当範囲"><li>企画</li><li>画面設計・実装</li><li>AI連携</li><li>公開</li></ul>
 <details class="case-details"><summary>担当内容と工夫を見る</summary><dl><dt>制作の背景</dt><dd>移住希望者が、自分の希望や暮らし方を考えるためのWeb診断として制作しました。相談業務での経験を、質問と結果を提示する仕組みに落とし込んでいます。</dd><dt>使用技術</dt><dd>Next.js / Claude API / Vercel</dd></dl></details>
-<a class="text-link" href="https://ijyu.see-en.net/" target="_blank" rel="noopener noreferrer">公開サイトを見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></div>
+<a class="text-link" data-cursor="OPEN" href="https://ijyu.see-en.net/" target="_blank" rel="noopener noreferrer">公開サイトを見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a></div>
 </article>
 
 <div class="sub-head"><h3>日々の仕事を支える、業務ツール。</h3><p>使う人の業務や運用に合わせて、必要な仕組みを開発しています。</p></div>
 <div class="tools">
-<article class="tool" id="t1" style="--c:#3e7b2a;--on:#fff"><div class="tool-field"><button class="shot-button" type="button" style="width:auto;height:100%" aria-label="やさい日和 出荷管理アプリの画面を拡大" data-caption="やさい日和 出荷管理アプリ 実際の操作画面"><img src="assets/yasai-shipping.webp" width="485" height="983" alt="やさい日和の出荷登録・月次集計画面" loading="lazy" style="height:100%;width:auto"></button><p class="work-chip mono"><i></i>#3E7B2A　若葉</p></div>
+<article class="tool" id="t1" style="--c:#3e7b2a;--on:#fff"><div class="tool-field"><button class="shot-button" data-cursor="ZOOM" type="button" style="width:auto;height:100%" aria-label="やさい日和 出荷管理アプリの画面を拡大" data-caption="やさい日和 出荷管理アプリ 実際の操作画面"><img src="assets/yasai-shipping.webp" width="485" height="983" alt="やさい日和の出荷登録・月次集計画面" loading="lazy" style="height:100%;width:auto"></button><p class="work-chip mono"><i></i>#3E7B2A　若葉</p></div>
 <div class="tool-body"><p class="mono" style="color:var(--blue)">OPERATIONS</p><h4>やさい日和<br>出荷・販売管理アプリ</h4><p>産直出荷を中心とする小規模生産者向けの出荷・販売管理アプリ。ベースアプリをもとに、生産者一人ひとりに合わせてカスタマイズできる仕様です。</p><p class="tiny">Googleスプレッドシート連携 / 個別カスタマイズ対応</p></div></article>
-<article class="tool" id="t2" style="--c:#2b5c9e;--on:#fff"><div class="tool-field wide"><button class="shot-button" type="button" aria-label="複式簿記Webアプリの画面を拡大" data-caption="複式簿記Webアプリ 実際の操作画面"><img src="assets/kakeibo.webp" width="1600" height="714" alt="複式簿記Webアプリの仕訳入力画面" loading="lazy"></button><p class="work-chip mono"><i></i>#2B5C9E　藍</p></div>
+<article class="tool" id="t2" style="--c:#2b5c9e;--on:#fff"><div class="tool-field wide"><button class="shot-button" data-cursor="ZOOM" type="button" aria-label="複式簿記Webアプリの画面を拡大" data-caption="複式簿記Webアプリ 実際の操作画面"><img src="assets/kakeibo.webp" width="1600" height="714" alt="複式簿記Webアプリの仕訳入力画面" loading="lazy"></button><p class="work-chip mono"><i></i>#2B5C9E　藍</p></div>
 <div class="tool-body"><p class="mono" style="color:var(--blue)">ACCOUNTING</p><h4>複式簿記Webアプリ</h4><p>経理の実務経験をもとに設計。仕訳入力、部門管理、消費税計算などを備え、自社の経理で使っています。</p><p class="tiny">企画・設計・実装・自社運用</p></div></article>
 </div>
 <div class="more-work"><strong>その他の開発</strong><p>見積書・請求書・領収書の発行アプリ / Instagram自動投稿の仕組み / サロン向け顧客管理・カルテアプリ</p></div>
@@ -443,6 +496,7 @@ html:has(dialog[open]){overflow:hidden}
 <div class="contact-grid"><div><span class="ttl">Contact</span><h2 id="contact-title">作りたいことを、<br>一緒に整理しませんか。</h2><p>Webサイト・ECの制作、業務ツールの開発。まずは、今の状況とご希望をお聞かせください。</p>
 <ul class="contact-points"><li>構想段階でもOK</li><li>一部分だけの相談もOK</li><li>全国オンライン対応</li></ul></div>
 <div class="contact-action"><a class="btn" href="mailto:ami.ozaki@see-en.net?subject=Web%E5%88%B6%E4%BD%9C%E3%83%BB%E6%A5%AD%E5%8B%99%E6%94%B9%E5%96%84%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87&body=%E2%96%A0%E3%81%94%E7%9B%B8%E8%AB%87%E3%81%AE%E7%A8%AE%E9%A1%9E%EF%BC%88Web%E5%88%B6%E4%BD%9C%20/%20EC%E3%83%BB%E3%83%8D%E3%83%83%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%20/%20%E6%A5%AD%E5%8B%99%E3%82%A2%E3%83%97%E3%83%AA%20/%20%E6%97%A2%E5%AD%98%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E4%BF%AE%E6%AD%A3%20/%20%E3%81%9D%E3%81%AE%E4%BB%96%EF%BC%89%EF%BC%9A%0A%0A%E2%96%A0%E4%BD%9C%E3%82%8A%E3%81%9F%E3%81%84%E3%82%82%E3%81%AE%E3%83%BB%E5%9B%B0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%EF%BC%9A%0A%0A%E2%96%A0%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%99%82%E6%9C%9F%EF%BC%9A%0A%0A%E2%96%A0%E3%81%94%E4%BA%88%E7%AE%97%E3%81%AE%E7%9B%AE%E5%AE%89%EF%BC%88%E3%82%8F%E3%81%8B%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A%0A%0A%E2%96%A0%E5%8F%82%E8%80%83URL%EF%BC%88%E3%81%82%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A%0A%0A%E2%96%A0%E3%81%8A%E5%90%8D%E5%89%8D%E3%83%BB%E3%81%94%E9%80%A3%E7%B5%A1%E5%85%88%EF%BC%9A%0A">メールで相談する <span aria-hidden="true">↗</span></a><a class="mail" href="mailto:ami.ozaki@see-en.net">ami.ozaki@see-en.net</a><small>ボタンを押すと、ご記入用のメールの雛形が開きます。分かる範囲で埋めてお送りください。まとまっていなくても大丈夫です。</small></div></div>
+<div class="wordmark" aria-hidden="true"><span>See-EN</span></div>
 <div class="contact-bottom"><span>See-EN株式会社</span><span>〒300-4427 茨城県桜川市真壁町上谷貝754-1</span><a href="tel:0296471135">TEL 0296-47-1135</a><a href="https://see-en.net/" target="_blank" rel="noopener noreferrer">コーポレートサイト ↗</a></div>
 </div></section>
 </main>
@@ -473,7 +527,8 @@ if(dot&&ring&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedi
 let x=-100,y=-100,rx=-100,ry=-100;dot.style.transform=ring.style.transform='translate(-100px,-100px)';
 addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;dot.style.transform='translate('+x+'px,'+y+'px)';});
 (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop);})();
-document.addEventListener('mouseover',e=>{ring.classList.toggle('is-active',!!(e.target.closest&&e.target.closest('a,button,summary')));});}
+document.addEventListener('mouseover',e=>{const tg=e.target.closest?e.target.closest('[data-cursor]'):null;if(tg){ring.textContent=tg.dataset.cursor;ring.classList.add('has-label');ring.classList.remove('is-active');}else{ring.textContent='';ring.classList.remove('has-label');ring.classList.toggle('is-active',!!(e.target.closest&&e.target.closest('a,button,summary')));}});}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const rv=[...document.querySelectorAll('.work,.tool,.design-item,.local-row,.steps li,.service-row,.faq details,.works-cta,.about-photo,.sub-head')];rv.forEach(el=>el.classList.add('rv'));const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');o.unobserve(en.target);}}),{rootMargin:'0px 0px -6% 0px'});rv.forEach(el=>o.observe(el));}
 })();
 </script>
 </body>
