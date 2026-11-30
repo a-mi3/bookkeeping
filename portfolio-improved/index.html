@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://portfolio.see-en.net/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://portfolio.see-en.net/#person","name":"尾﨑 亜美","alternateName":["尾崎 亜美","Ami Ozaki"],"jobTitle":"代表取締役 / Web・EC制作・業務アプリ開発","worksFor":{"@id":"https://portfolio.see-en.net/#org"},"url":"https://portfolio.see-en.net/","email":"ami.ozaki@see-en.net","knowsAbout":["Webデザイン","EC構築","WordPress","WooCommerce","Next.js","業務アプリ開発","LINE連携"]},{"@type":"ProfessionalService","@id":"https://portfolio.see-en.net/#org","name":"See-EN株式会社","url":"https://see-en.net/","image":"https://portfolio.see-en.net/assets/og-image.png","telephone":"+81-296-47-1135","email":"ami.ozaki@see-en.net","founder":{"@id":"https://portfolio.see-en.net/#person"},"address":{"@type":"PostalAddress","postalCode":"300-4427","addressRegion":"茨城県","addressLocality":"桜川市","streetAddress":"真壁町上谷貝754-1","addressCountry":"JP"},"areaServed":["茨城県","日本全国（オンライン対応）"],"serviceType":["Web制作","EC構築・運用","業務アプリ開発"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://portfolio.see-en.net/#person","name":"尾﨑 亜美","alternateName":["尾崎 亜美","Ami Ozaki"],"jobTitle":"代表取締役 / Web・EC制作・業務アプリ開発","worksFor":{"@id":"https://portfolio.see-en.net/#org"},"url":"https://portfolio.see-en.net/","email":"ami.ozaki@see-en.net","knowsAbout":["Webデザイン","EC構築","WordPress","WooCommerce","Next.js","業務アプリ開発","LINE連携","移住支援","地域づくり"]},{"@type":"ProfessionalService","@id":"https://portfolio.see-en.net/#org","name":"See-EN株式会社","url":"https://see-en.net/","image":"https://portfolio.see-en.net/assets/og-image.png","telephone":"+81-296-47-1135","email":"ami.ozaki@see-en.net","founder":{"@id":"https://portfolio.see-en.net/#person"},"address":{"@type":"PostalAddress","postalCode":"300-4427","addressRegion":"茨城県","addressLocality":"桜川市","streetAddress":"真壁町上谷貝754-1","addressCountry":"JP"},"areaServed":["茨城県","日本全国（オンライン対応）"],"serviceType":["Web制作","EC構築・運用","業務アプリ開発"]}]}</script>
 <style>
 /* Layout: 無彩色のサイトに、作品の色だけを置く「色見本帳」。実績は制作した画面の代表色を地にして見せる。 */
 :root{
@@ -165,6 +165,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .design-item p{color:var(--muted);font-size:15px;line-height:2}
 .swatches{display:flex;margin-top:22px;height:10px}.swatches i{flex:1;background:var(--c)}
 
+/* local */
+.local{background:var(--paper-2)}
+.local-grid{display:grid;grid-template-columns:.9fr 1.3fr;gap:80px;align-items:start}
+.local-intro{position:sticky;top:104px}
+.local-intro .mono{color:var(--muted);display:block;margin-bottom:14px}
+.local-intro h2{font-size:clamp(32px,4.6vw,64px);font-weight:900;line-height:1.25;letter-spacing:-.045em;text-wrap:balance;margin-bottom:24px}
+.local-intro p{color:var(--muted);font-size:16px;line-height:2.05;max-width:26em}
+.local-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.local-facts li{font-size:13px;padding:4px 14px;border:1.5px solid var(--ink);border-radius:999px;font-weight:500;line-height:1.7}
+.local-rows{list-style:none;border-top:1.5px solid var(--ink)}
+.local-row{display:grid;grid-template-columns:150px 1fr;gap:12px 32px;padding:34px 0;border-bottom:1px solid var(--line)}
+.local-row .mono{color:var(--muted);padding-top:10px}
+.local-row h3{font-size:clamp(24px,2.6vw,34px);font-weight:900;line-height:1.45;letter-spacing:-.035em;margin-bottom:10px}
+.local-row p{color:var(--muted);font-size:16px;line-height:2;max-width:34em}
+.local-row .text-link{margin-top:14px}
+.local-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:34px}
+.local-cta p{font-size:17px;font-weight:700;line-height:1.9;max-width:26em}
+.local-cta .btn{flex-shrink:0}
+
 /* services */
 .services{background:var(--band);color:var(--band-fg)}
 .services .section-head .mono,.services .section-head>p{color:var(--band-muted)}
@@ -244,6 +263,7 @@ html:has(dialog[open]){overflow:hidden}
   .work{grid-template-columns:1fr;gap:28px;padding-bottom:64px}.work:nth-of-type(even) .work-field{order:0}
   .tools{grid-template-columns:1fr}
   .design-grid{grid-template-columns:1fr}.design-item,.design-item+.design-item{padding:28px 0;border-left:0;border-top:1px solid var(--line)}.design-item:first-child{border-top:0}
+  .local-grid{grid-template-columns:1fr;gap:36px}.local-intro{position:static}
   .service-row{grid-template-columns:1fr;gap:14px}
   .about-grid{grid-template-columns:1fr;gap:36px}.about-photo{position:static;max-width:420px}
   .steps{grid-template-columns:1fr 1fr}
@@ -264,6 +284,8 @@ html:has(dialog[open]){overflow:hidden}
   .chips li:last-child .chip-color{aspect-ratio:16/9}.chips li:last-child .chip-color img{left:10%;top:30%;width:90%}
   .work-field{padding:24px 16px 58px}
   .tool-field{height:300px;padding:18px}
+  .local-row{grid-template-columns:1fr;gap:4px;padding:26px 0}.local-row .mono{padding-top:0}
+  .local-cta{display:block}.local-cta .btn{margin-top:18px;width:100%}
   .works-cta{display:block;padding:28px 22px}.works-cta .btn{margin-top:20px;width:100%}
   .more-work{display:block}.more-work strong{display:block;margin-bottom:6px}
   .sub-head{padding-top:40px}
@@ -282,7 +304,7 @@ html:has(dialog[open]){overflow:hidden}
 <header class="site-header"><nav class="nav wrap" aria-label="メインナビゲーション">
 <a href="#top" class="brand" aria-label="See-EN ポートフォリオ トップ"><strong>See-EN</strong><span>AMI OZAKI / PORTFOLIO</span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button">メニュー ＋</button>
-<div class="nav-links" id="nav-links"><a href="#works">制作実績</a><a href="#design">デザインの考え方</a><a href="#services">できること</a><a href="#about">私について</a><a href="#contact" class="nav-contact">制作を相談する <span aria-hidden="true">↗</span></a></div>
+<div class="nav-links" id="nav-links"><a href="#works">制作実績</a><a href="#design">デザインの考え方</a><a href="#local">地域との関わり</a><a href="#services">できること</a><a href="#about">私について</a><a href="#contact" class="nav-contact">制作を相談する <span aria-hidden="true">↗</span></a></div>
 </nav></header>
 
 <main id="main">
@@ -356,6 +378,18 @@ html:has(dialog[open]){overflow:hidden}
 <div class="design-item"><span class="mono">02 — SPACE</span><h3>Space</h3><h4>暮らしの中で、どう見えるか。</h4><p>インテリア商社で提案営業・展示会企画に携わり、窓装飾プランナーの資格も取得。空間や暮らしの文脈から、見せ方を考えます。</p></div>
 <div class="design-item"><span class="mono">03 — COMMERCE</span><h3>Commerce</h3><h4>きれいなだけで、終わらせない。</h4><p>商品企画からEC運営まで、自分で売る経験をしてきました。買う・使う・続けるところまでつながる画面を目指します。</p></div>
 </div>
+</div></section>
+
+<section class="section local" id="local" aria-labelledby="local-title"><div class="wrap local-grid">
+<div class="local-intro"><span class="mono">LOCAL / IBARAKI</span><h2 id="local-title">地域の現場から、<br>Webをつくる。</h2>
+<p>茨城県桜川市で、移住支援、交流拠点の運営、農産物の直売に携わってきました。地域の現場で見えた困りごとが、Web制作や業務ツールづくりの出発点です。</p>
+<ul class="local-facts"><li>茨城県桜川市・真壁</li><li>地域おこし協力隊（移住支援）</li><li>交流拠点「ふらっと」運営</li></ul></div>
+<div><ol class="local-rows">
+<li class="local-row"><span class="mono">MIGRATION<br>2023年〜</span><div><h3>移住支援</h3><p>桜川市地域おこし協力隊として、移住を考える方の相談に携わってきました。その経験をもとに、会話のきっかけとして使える「移住スタイル診断」を企画・制作しています。</p><a class="text-link" href="#w3" style="--c:#8fd8b8">移住スタイル診断を見る <span aria-hidden="true">↓</span></a><!-- TODO(実績): 相談件数・移住に至った件数・取り組みなど、公開してよい内容があればここに追記 --></div></li>
+<li class="local-row"><span class="mono">PLACE<br>ふらっと</span><div><h3>交流拠点「ふらっと」の運営</h3><p>真壁のりびんぐ「ふらっと」（旧高久家住宅）を運営。人が集まる場づくりと、施設内での農産物の直売を行っています。</p></div></li>
+<li class="local-row"><span class="mono">PRODUCERS<br>やさい日和</span><div><h3>産直と、生産者の仕事</h3><p>出荷や販売の実務に携わる中で、小規模生産者向けの出荷・販売管理アプリを開発。野菜の作り方・レシピを載せるサイト「やさい日和」も運営しています。</p><a class="text-link" href="#t1" style="--c:#3e7b2a">出荷・販売管理アプリを見る <span aria-hidden="true">↓</span></a></div></li>
+</ol>
+<div class="local-cta"><p>移住・産直・地域の事業など、地域に根ざした活動のWebや業務のご相談も、お待ちしています。</p><a class="btn" href="#contact">制作を相談する <span aria-hidden="true">↗</span></a></div></div>
 </div></section>
 
 <section class="section services" id="services" aria-labelledby="services-title"><div class="wrap">
