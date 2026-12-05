@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>サンプル食堂（仮）</title>
 <style>
-:root{--u:calc(100vw/1920);--wall:#d9a85a;--wall2:#c9923f;--wood:#4b2f1c;--wood2:#6b4326;--paper:#f3dca0;--paper2:#e6c079;--dark:#2b1a10;--red:#c8231c;}
+:root{--u:calc(100vw/1920);--wall:#f6d56a;--wall2:#f0c13f;--wood:#4b2f1c;--wood2:#6b4326;--paper:#f3dca0;--paper2:#e6c079;--dark:#2b1a10;--red:#c8231c;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;overflow-x:hidden}
-.scene{position:relative;width:100%;height:calc(var(--u)*1072);background:linear-gradient(#b98340 0,#b98340 130px,var(--wall) 135px,var(--wall2) 100%);overflow:hidden}
+.scene{position:relative;width:100%;height:calc(var(--u)*1072);background:linear-gradient(#e0b445 0,#e0b445 130px,var(--wall) 135px,var(--wall2) 100%);overflow:hidden}
 .a{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
 /* 梁・柱 */
 .beam{background:linear-gradient(var(--wood2),var(--wood))}
-.wallR{background:linear-gradient(#d9a85a,#caa060)}
+.wallR{background:linear-gradient(#f6d56a,#f0c13f)}
 /* 看板 */
 .sign{background:linear-gradient(#5a3a25,#3a2216);border:calc(var(--u)*5) solid #7a5232;border-radius:calc(var(--u)*6);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*24);color:#f6e7c1;font-size:calc(var(--u)*46);font-weight:700;letter-spacing:.08em;box-shadow:0 calc(var(--u)*8) calc(var(--u)*14) rgba(0,0,0,.45)}
 .logo{width:calc(var(--u)*86);height:calc(var(--u)*86);border-radius:50%;background:var(--red);border:calc(var(--u)*6) solid #2f6b3a;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*30);color:#fff}
