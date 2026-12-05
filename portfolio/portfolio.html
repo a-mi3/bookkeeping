@@ -14,6 +14,13 @@ section{padding:80px 0 0}
 h1{font-size:40px;line-height:1.3;margin-bottom:24px}
 h2{font-size:26px;line-height:1.4;margin-bottom:24px}
 .lead{font-size:20px;color:var(--ink);border-left:4px solid var(--accent);padding-left:16px}
+
+.cards{display:grid;gap:24px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px}
+.card .kind{font-size:16px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.card h3{font-size:20px;line-height:1.5;margin-bottom:8px}
+.card .desc{color:var(--ink);margin-bottom:16px}
+.card .ask{font-size:16px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:480px){h1{font-size:32px}h2{font-size:24px}section{padding-top:56px}}
 </style>
 </head>
@@ -24,6 +31,37 @@ h2{font-size:26px;line-height:1.4;margin-bottom:24px}
     <p class="label">PORTFOLIO</p>
     <h1>尾﨑 亜美</h1>
     <p class="lead">小さな事業の売上・出荷・帳簿を、アプリで見える化できます。</p>
+  </section>
+  <!-- 区画② 作品カード -->
+  <section id="works">
+    <p class="label">WORKS</p>
+    <h2>つくったもの</h2>
+    <div class="cards">
+      <article class="card">
+        <p class="kind">WEBアプリ</p>
+        <h3>複式簿記アプリ</h3>
+        <p class="desc">日々の取引を入力すると、帳簿の形にまとまるアプリ。</p>
+        <p class="ask">AIにこう頼んで作った：「取引を入れるだけで複式簿記の帳簿になるアプリを作って」</p>
+      </article>
+      <article class="card">
+        <p class="kind">WEBアプリ</p>
+        <h3>売上カウンター</h3>
+        <p class="desc">やさい日和の売上を、数えて見える化する画面。</p>
+        <p class="ask">AIにこう頼んで作った：「その日の売上をすぐ数えて確認できる画面を作って」</p>
+      </article>
+      <article class="card">
+        <p class="kind">WEBアプリ</p>
+        <h3>出荷管理</h3>
+        <p class="desc">やさい日和の出荷した数を、まとめて管理する画面。</p>
+        <p class="ask">AIにこう頼んで作った：「出荷した数を記録して管理できる画面を作って」</p>
+      </article>
+      <article class="card">
+        <p class="kind">自動化スクリプト</p>
+        <h3>売上メール自動取込</h3>
+        <p class="desc">産直サイトの売上速報メールを読み取り、シートに自動で追記する仕組み。</p>
+        <p class="ask">AIにこう頼んで作った：「売上速報メールを自動でシートに記録して」</p>
+      </article>
+    </div>
   </section>
 </main>
 </body>
