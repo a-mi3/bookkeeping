@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンプル食堂（仮）</title>
+<style>
+:root{--u:calc(100vw/1920);--wall:#d9a85a;--wall2:#c9923f;--wood:#4b2f1c;--wood2:#6b4326;--paper:#f3dca0;--paper2:#e6c079;--dark:#2b1a10;--red:#c8231c;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;overflow-x:hidden}
+.scene{position:relative;width:100%;height:calc(var(--u)*1072);background:linear-gradient(#b98340 0,#b98340 130px,var(--wall) 135px,var(--wall2) 100%);overflow:hidden}
+.a{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+/* 梁・柱 */
+.beam{background:linear-gradient(var(--wood2),var(--wood))}
+.wallR{background:linear-gradient(#d9a85a,#caa060)}
+/* 看板 */
+.sign{background:linear-gradient(#5a3a25,#3a2216);border:calc(var(--u)*5) solid #7a5232;border-radius:calc(var(--u)*6);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*24);color:#f6e7c1;font-size:calc(var(--u)*46);font-weight:700;letter-spacing:.08em;box-shadow:0 calc(var(--u)*8) calc(var(--u)*14) rgba(0,0,0,.45)}
+.logo{width:calc(var(--u)*86);height:calc(var(--u)*86);border-radius:50%;background:var(--red);border:calc(var(--u)*6) solid #2f6b3a;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*30);color:#fff}
+.lang{background:linear-gradient(#5a3a25,#3a2216);border:calc(var(--u)*4) solid #7a5232;color:#f6e7c1;text-align:center;font-family:sans-serif;font-size:calc(var(--u)*18);padding-top:calc(var(--u)*8);line-height:1.5;overflow:hidden}
+.sns{display:flex;gap:calc(var(--u)*8);align-items:center}
+.sns i{width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:#3a2216;border:calc(var(--u)*2) solid #e9d6a8;display:block}
+.fan{border-radius:50%;background:radial-gradient(circle,#e8e4dc 0 18%,rgba(220,215,205,.7) 20% 100%);border:calc(var(--u)*4) solid rgba(255,255,255,.5)}
+/* 札 */
+.row{display:flex;gap:calc(var(--u)*8);align-items:flex-start}
+.tag{width:calc(var(--u)*54);height:calc(var(--u)*192);background:linear-gradient(90deg,var(--paper2),var(--paper) 40%,var(--paper2));border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.4);writing-mode:vertical-rl;text-orientation:mixed;overflow:hidden;line-height:1.1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*27);font-weight:900;color:#2b1a10;position:relative;letter-spacing:.05em}
+.tag.dk{background:linear-gradient(90deg,#2b1a10,#4a2e1d 50%,#2b1a10);color:#f3dca0}
+.tag.sm{font-size:calc(var(--u)*20);font-weight:700}
+.tag.new::before{content:"NEW";position:absolute;top:calc(var(--u)*-6);left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font:700 calc(var(--u)*13)/1.6 sans-serif;width:calc(var(--u)*40);text-align:center;writing-mode:horizontal-tb}
+.ad{width:calc(var(--u)*130);height:calc(var(--u)*220);background:linear-gradient(#e24a3a,#a8140f);border:calc(var(--u)*4) solid #f3dca0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--u)*26);text-align:center;margin-top:calc(var(--u)*-5)}
+.ad small{font:calc(var(--u)*14) sans-serif;margin-top:calc(var(--u)*6)}
+/* 窓など */
+.win1{background:radial-gradient(circle at 50% 45%,#8c5fb8 0 6%,transparent 7%),linear-gradient(#0f1a4a,#2a3a8c);border:calc(var(--u)*4) solid var(--wood)}
+.win2{background:linear-gradient(#173b2c,#0b1a14);border:calc(var(--u)*4) solid var(--wood)}
+.photo{background:linear-gradient(#bcae91,#8f8268);border:calc(var(--u)*4) solid #e9ddc0}
+.clock{border-radius:calc(var(--u)*50) calc(var(--u)*50) calc(var(--u)*8) calc(var(--u)*8);background:#2a1a10}
+.clock::after{content:"";position:absolute;left:12%;top:12%;width:76%;aspect-ratio:1;border-radius:50%;background:#e9dfc2;border:calc(var(--u)*3) solid #5a4a30}
+.pic{background:#ecdcb4;border:calc(var(--u)*3) solid #b9a574;color:#6b5a30;font:calc(var(--u)*22) serif;display:flex;align-items:center;justify-content:center}
+.door{background:repeating-linear-gradient(90deg,transparent 0 calc(var(--u)*100),#5a3a25 calc(var(--u)*100) calc(var(--u)*106)),#e8d3a0;border:calc(var(--u)*6) solid var(--wood2)}
+.counterwall{background:linear-gradient(#8a5030,#6b3a20)}
+.floor{background:linear-gradient(#8b4f26,#5b3017)}
+.counter{background:linear-gradient(135deg,#3a3a1c,#1c1c0e);clip-path:polygon(0 0,100% 12%,100% 100%,0 100%)}
+.stool{border-radius:50%;background:radial-gradient(#e0402e,#a41410);box-shadow:0 calc(var(--u)*14) 0 #2a1810}
+.cooler{background:linear-gradient(#d9d2a0,#9c936a);border:calc(var(--u)*5) solid #5a5a3a}
+.box{background:linear-gradient(#d12a22,#8f1410);border:calc(var(--u)*4) solid #f3dca0;color:#fff;font:700 calc(var(--u)*22) sans-serif;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center}
+/* フッター */
+footer{position:relative;background:#000;height:calc(var(--u)*110);color:#fff;font-family:sans-serif;font-size:calc(var(--u)*15)}
+footer nav{position:absolute;left:calc(var(--u)*16);top:calc(var(--u)*34);display:flex;gap:calc(var(--u)*16)}
+footer small{position:absolute;left:0;right:0;text-align:center;top:calc(var(--u)*80);font-size:calc(var(--u)*11)}
+.chat{position:absolute;right:calc(var(--u)*10);top:calc(var(--u)*-30);width:calc(var(--u)*210);height:calc(var(--u)*64);background:linear-gradient(#e8bb55,#b97d22);border:calc(var(--u)*3) solid #f6e7c1;border-radius:calc(var(--u)*6);color:#2b1a10;font:900 calc(var(--u)*22)/1.3 "Hiragino Mincho ProN",serif;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*10);z-index:5}
+.chat i{width:calc(var(--u)*40);height:calc(var(--u)*34);background:#2b1a10;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="scene">
+  <!-- 壁・柱・床 -->
+  <div class="a beam" style="--x:0;--y:122;--w:1920;--h:14"></div>
+  <div class="a beam" style="--x:250;--y:28;--w:26;--h:960"></div>
+  <div class="a beam" style="--x:447;--y:135;--w:24;--h:670"></div>
+  <div class="a beam" style="--x:1450;--y:28;--w:28;--h:960"></div>
+  <div class="a beam" style="--x:275;--y:135;--w:1175;--h:14"></div>
+  <div class="a beam" style="--x:275;--y:360;--w:1175;--h:18"></div>
+  <div class="a beam" style="--x:275;--y:578;--w:1175;--h:18"></div>
+  <div class="a counterwall" style="--x:275;--y:805;--w:1175;--h:180"></div>
+  <div class="a beam" style="--x:275;--y:800;--w:1175;--h:12"></div>
+  <div class="a floor" style="--x:0;--y:980;--w:1920;--h:92"></div>
+  <div class="a counter" style="--x:0;--y:520;--w:275;--h:460"></div>
+
+  <!-- 看板・ヘッダー -->
+  <div class="a fan" style="--x:320;--y:10;--w:135;--h:120"></div>
+  <div class="a sign" style="--x:505;--y:15;--w:670;--h:110"><span class="logo">仮</span>サンプル食堂（仮）</div>
+  <div class="a lang" style="--x:1190;--y:50;--w:112;--h:68">言語<br>Language</div>
+  <div class="a sns" style="--x:1312;--y:86;--w:110;--h:26"><i></i><i></i><i></i><i></i></div>
+
+  <div class="a" style="--x:471;--y:149;--w:979;--h:211;background:linear-gradient(#3a2414,#26160c)"></div><div class="a" style="--x:471;--y:378;--w:979;--h:200;background:linear-gradient(#3a2414,#26160c)"></div><div class="a" style="--x:471;--y:596;--w:979;--h:204;background:linear-gradient(#2f1d10,#1c110a)"></div>
+  <!-- 窓・飾り -->
+  <div class="a win1" style="--x:275;--y:152;--w:172;--h:172"></div>
+  <div class="a win1" style="--x:470;--y:152;--w:70;--h:172"></div>
+  <div class="a photo" style="--x:276;--y:392;--w:170;--h:160"></div>
+  <div class="a win2" style="--x:375;--y:620;--w:320;--h:180"></div>
+  <div class="a clock" style="--x:1493;--y:155;--w:97;--h:200"></div>
+  <div class="a pic" style="--x:1500;--y:392;--w:210;--h:125">仮の額</div>
+  <div class="a door" style="--x:1555;--y:590;--w:225;--h:392"></div>
+  <div class="a stool" style="--x:150;--y:1030;--w:230;--h:36;opacity:.95"></div>
+  <div class="a stool" style="--x:190;--y:975;--w:170;--h:28"></div>
+  <div class="a stool" style="--x:230;--y:930;--w:120;--h:22"></div>
+  <div class="a cooler" style="--x:1272;--y:872;--w:98;--h:155"></div>
+  <div class="a box" style="--x:1380;--y:815;--w:70;--h:215">ドリンク</div>
+
+  <!-- 札 1段目 -->
+  <div class="a row" style="--x:542;--y:160;--w:900;--h:195">
+    <div class="tag">受賞歴</div><div class="tag sm">仮の紹介</div><div class="tag">こだわり</div><div class="tag dk sm">ここが特長</div>
+    <div class="tag">五、仮の特長</div><div class="tag">四、仮の特長</div><div class="tag">三、仮の特長</div><div class="tag">二、仮の特長</div><div class="tag">一、仮の特長</div>
+    <div class="tag dk">五つの理由</div><div class="tag sm">ふるさと納税</div>
+    <div class="ad">通販<small>Online shop</small></div>
+    <div class="tag">メニュー</div>
+  </div>
+  <!-- 札 2段目 -->
+  <div class="a row" style="--x:472;--y:380;--w:980;--h:195">
+    <div class="tag">お問い合わせ</div><div class="tag sm">撮影のお願い</div><div class="tag">スタッフ募集</div><div class="tag sm">採用情報</div><div class="tag sm">取り組み</div><div class="tag">お知らせ</div><div class="tag">会社概要</div><div class="tag">代表挨拶</div>
+    <div class="tag dk">店について</div><div class="tag sm">初めての方へ</div><div class="tag">営業時間</div><div class="tag sm">ご注意</div><div class="tag">海外店舗</div><div class="tag">全国の店</div><div class="tag dk">店舗案内</div>
+  </div>
+  <!-- 札 3段目 -->
+  <div class="a row" style="--x:852;--y:603;--w:600;--h:195">
+    <div class="tag new sm">新店舗</div><div class="tag sm">おすすめ</div><div class="tag">仮の部活</div><div class="tag sm">ギフトカード</div><div class="tag sm">公式アプリ</div><div class="tag sm">掲載情報</div><div class="tag sm">来店情報</div><div class="tag new">新着情報</div><div class="tag dk">営業中</div>
+  </div>
+</div>
+<footer>
+  <nav><span>会社概要</span><span>プライバシーポリシー</span><span>お問い合わせ</span><span>サイトマップ</span></nav>
+  <small>(C) SAMPLE SHOKUDO（仮）</small>
+  <div class="chat"><i></i><span>チャットでの<br>お問い合わせ</span></div>
+</footer>
+</body>
+</html>
