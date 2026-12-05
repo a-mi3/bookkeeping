@@ -21,6 +21,10 @@ h2{font-size:26px;line-height:1.4;margin-bottom:24px}
 .card h3{font-size:20px;line-height:1.5;margin-bottom:8px}
 .card .desc{color:var(--ink);margin-bottom:16px}
 .card .ask{font-size:16px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
+
+ul.skills{list-style:none}
+ul.skills li{padding:16px 0 16px 28px;border-bottom:1px solid var(--line);position:relative}
+ul.skills li::before{content:"";position:absolute;left:4px;top:30px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 @media(max-width:480px){h1{font-size:32px}h2{font-size:24px}section{padding-top:56px}}
 </style>
 </head>
@@ -62,6 +66,16 @@ h2{font-size:26px;line-height:1.4;margin-bottom:24px}
         <p class="ask">AIにこう頼んで作った：「売上速報メールを自動でシートに記録して」</p>
       </article>
     </div>
+  </section>
+  <!-- 区画③ できること -->
+  <section id="skills">
+    <p class="label">SKILLS</p>
+    <h2>できること</h2>
+    <ul class="skills">
+      <li>売上や出荷を記録して、数字で見えるようにする</li>
+      <li>複式簿記の考え方で、取引を帳簿にまとめる</li>
+      <li>メールの取り込みなど、毎日の手作業を自動化する</li>
+    </ul>
   </section>
 </main>
 </body>
