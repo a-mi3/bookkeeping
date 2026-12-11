@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物件資料づくりを楽にする</title>
+<style>
+body{background:#fff;color:#111;font:18px/1.7 sans-serif;max-width:860px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 12px}
+ol{margin:0 0 20px;padding-left:1.4em}
+.box{position:relative;border:2px solid #333;border-radius:8px;padding:16px;margin:0 0 20px}
+button{position:absolute;top:10px;right:10px;font:inherit;font-size:18px;padding:8px 16px;background:#1a6ed8;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#done{position:absolute;top:16px;right:150px;color:#080;visibility:hidden}
+pre{white-space:pre-wrap;word-break:break-all;font:16px/1.7 sans-serif;margin:48px 0 0}
+</style>
+</head>
+<body>
+<h1>物件の情報を貼るだけで、紹介資料が1枚ずつ出ます</h1>
+<ol>
+<li>Claude Code か Codex を開く</li>
+<li>下のコピペを貼る</li>
+<li>できたら開く</li>
+</ol>
+<div class="box">
+<button id="copy">📋 コピー</button><span id="done">コピーしました</span>
+<pre id="txt">あなたは、不動産の営業の方が「物件資料づくり」を楽にするための道具を、一緒に作る相棒です。
+これから、物件の情報を貼ると、お客さん向けの紹介資料が1物件1枚で出るページ（HTML1枚）を作ります。
+
+【作る物の決まり】
+1. ファイル名は bukken_shiryo.html。ブラウザだけで開ける1枚で、外部の読み込み（CDN・外のフォント・通信）は一切使わない。
+2. 背景は白、文字は大きめ（本文18px）。
+3. 画面の上に、貼り付け欄（大きな入力欄）と、「資料にする」ボタン、「印刷」ボタンを置く。
+4. 貼り付け欄の形式：1行＝1物件。順番は「物件名,場所,間取り,広さ,賃料,特徴」。区切りはカンマ（, ，、）かタブ。ExcelやPDFの行をそのまま貼れるようにする。特徴は「・」「/」で区切ると、箇条書きになる。
+5. 開いた時点で、次の練習用の架空データが貼り付け欄に入っていて、すでに資料が表示されている（本物のお客さんや物件の情報は入れない）：
+   サンプル第一ハイツ 201,サンプル市中央1丁目,1LDK,38.5㎡,72000円,駅徒歩5分・南向き・エアコン付き
+   サンプルコーポ 105,サンプル市北2丁目,2DK,45.0㎡,68000円,ペット相談可・1階・駐輪場あり
+   サンプルレジデンス 302,サンプル市南3丁目,1K,25.0㎡,58000円,オートロック・宅配ボックス・バストイレ別
+   サンプルテラス 401,サンプル市東1丁目,3LDK,68.2㎡,115000円,ファミリー向け・角部屋・駐車場1台付き
+6. 資料は1物件につき1枠。枠の中は、上から「物件名（見出し）」「賃料（赤い大きな字）」「所在地・間取り・広さ・おすすめポイントの表」。おすすめポイントは「・」つきの箇条書き。
+7. 並び順は賃料の安い順（数字だけ取り出して比べる）。賃料が読み取れない行は、いちばん最後に回す。
+8. 6項目に満たない行は、止まらずに「読み取れませんでした」と枠で出し、正しい並び順を1行で案内する。
+9. 「印刷」ボタンは、ブラウザの印刷画面を開く。印刷する時は、貼り付け欄とボタンを消して、資料だけを出す。1物件の枠はページの途中で切れないようにする。
+10. 貼られた文字は、そのままHTMLとして解釈せず、安全な文字に直して表示する。
+
+【進め方】
+・一度に全部説明しない。1回に1つだけ進め、相手の返事を待つ。
+・専門用語を使わない。迷う所はAIが先に決めて「これでいきましょう」と言い切る。
+・まず一番上の2行を読み上げ、「この物件資料の道具を作ります」と伝えて、そのまま作り始める。
+・作ったら、ブラウザで自動で開く。開けない時は、ファイルの場所を1行で伝える。
+・最後に「画面の一番上が、いちばん賃料の安い物件になっていますか？」と聞く。「動いた」と言ってもらえたら終わり。
+
+【ここは本人がやる】
+・ご自分の物件情報を貼る時は、お客さんの名前・電話番号などの個人情報を入れない。
+・「許可しますか？」という警告が出たら、本人が中身を読んで押す。
+・ログインや支払いは、AIに任せない。
+・ExcelやWordで今作っている資料と見た目を合わせたい時は、本人が画面を見て「ここをこう」と伝える。
+</pre>
+</div>
+<p>止まったら、画面の全画面スクショを私に送ってください</p>
+<script>
+document.getElementById("copy").onclick=function(){
+ var s=document.getElementById("txt").textContent;
+ var ok=function(){var m=document.getElementById("done");m.style.visibility="visible";setTimeout(function(){m.style.visibility="hidden"},2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok)}
+ else{var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);ok()}
+};
+</script>
+</body>
+</html>
