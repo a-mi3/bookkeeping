@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物件資料メーカー</title>
+<style>
+body{background:#fff;color:#111;font:18px/1.7 sans-serif;max-width:900px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 8px}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:1px solid #999;border-radius:6px;min-height:200px}
+button{font:inherit;font-size:20px;padding:10px 22px;background:#1a6ed8;color:#fff;border:0;border-radius:8px;cursor:pointer;margin:12px 8px 12px 0}
+button.sub{background:#555}
+.sheet{border:2px solid #333;border-radius:6px;padding:20px;margin:16px 0;page-break-inside:avoid}
+.sheet h2{margin:0 0 6px;font-size:22px;border-bottom:3px solid #1a6ed8;padding-bottom:6px}
+.price{font-size:28px;font-weight:bold;color:#c00;margin:6px 0}
+.sheet table{border-collapse:collapse;width:100%;margin:8px 0}
+.sheet th,.sheet td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+.sheet th{background:#f3f3f3;width:30%}
+.note{font-size:14px;color:#666}
+@media print{.noprint{display:none}body{padding:0}}
+</style>
+</head>
+<body>
+<div class="noprint">
+<h1>物件資料メーカー</h1>
+<p class="note">Excelの行やPDFの文をそのまま貼ってください。1行＝1物件（物件名,場所,間取り,広さ,賃料,特徴）。</p>
+<textarea id="in"></textarea><br>
+<button id="go">資料にする</button><button class="sub" id="pr">印刷</button>
+</div>
+<div id="out"></div>
+<script>
+var SAMPLE="サンプル第一ハイツ 201,サンプル市中央1丁目,1LDK,38.5㎡,72000円,駅徒歩5分・南向き・エアコン付き\nサンプルコーポ 105,サンプル市北2丁目,2DK,45.0㎡,68000円,ペット相談可・1階・駐輪場あり\nサンプルレジデンス 302,サンプル市南3丁目,1K,25.0㎡,58000円,オートロック・宅配ボックス・バストイレ別\nサンプルテラス 401,サンプル市東1丁目,3LDK,68.2㎡,115000円,ファミリー向け・角部屋・駐車場1台付き";
+var inp=document.getElementById("in");inp.value=SAMPLE;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var rows=inp.value.split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
+ var h="";
+ rows.forEach(function(l){
+  var c=l.split(/[,\t，、]/).map(function(x){return x.trim()});
+  if(c.length<5){h+='<div class="sheet"><b>読み取れませんでした：</b>'+esc(l)+'<br><span class="note">「物件名,場所,間取り,広さ,賃料,特徴」の順で入れてください</span></div>';return}
+  var feats=(c[5]||"").split(/[・\/／]/).filter(Boolean);
+  h+='<div class="sheet"><h2>'+esc(c[0])+'</h2><div class="price">賃料 '+esc(c[4])+'</div><table>'
+   +'<tr><th>所在地</th><td>'+esc(c[1])+'</td></tr><tr><th>間取り</th><td>'+esc(c[2])+'</td></tr><tr><th>広さ</th><td>'+esc(c[3])+'</td></tr>'
+   +'<tr><th>おすすめポイント</th><td>'+(feats.length?feats.map(function(f){return"・"+esc(f)}).join("<br>"):"（なし）")+'</td></tr></table></div>';
+ });
+ document.getElementById("out").innerHTML=h||'<p class="note">物件を貼ってください</p>';
+}
+document.getElementById("go").onclick=render;
+document.getElementById("pr").onclick=function(){window.print()};
+render();
+</script>
+</body>
+</html>
