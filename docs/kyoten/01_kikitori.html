@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聞き取りシート：田中さん（不動産の営業）</title>
+<style>
+body{background:#fff;color:#111;font:18px/1.7 sans-serif;max-width:860px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;margin:0 0 28px;font-size:16px}
+th,td{border:1px solid #ccc;padding:8px;text-align:left;vertical-align:top}
+th{background:#f3f3f3}
+.q{margin:0 0 20px}
+.q label{display:block;font-weight:bold;margin-bottom:6px}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #999;border-radius:6px;min-height:72px}
+button{font:inherit;font-size:20px;padding:12px 24px;background:#1a6ed8;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#done{margin-left:12px;color:#080;visibility:hidden}
+</style>
+</head>
+<body>
+<h1>田中さん（不動産の営業）</h1>
+<table>
+<tr><th>誰に</th><th>仕事</th><th>くり返している作業</th><th>AIで楽にできそうなこと</th></tr>
+<tr><td>田中さん</td><td>不動産の営業</td><td>問い合わせへの返信／物件資料づくり</td><td>問い合わせ文から返信の下書きを出す／物件情報から紹介資料1枚に整える</td></tr>
+<tr><td>佐藤さん</td><td>飲食店オーナー</td><td>売上の記録</td><td>売上メモやレシート写真を日別・月別の表に集計する</td></tr>
+<tr><td>鈴木さん</td><td>前の職場の経理</td><td>請求書の入力</td><td>請求書データを会計ソフトに取り込めるCSVに整える</td></tr>
+</table>
+<div id="qs"></div>
+<button id="copy">📋 整形してコピー</button><span id="done">コピーしました</span>
+<script>
+var Q=[
+"問い合わせへの返信は、いま何で書いていますか？（メール・LINE・ポータルサイトの画面など）",
+"1日に問い合わせは何件くらい来て、返信に合計どのくらい時間がかかりますか？",
+"返信で一番多い質問・内容は何ですか？",
+"物件資料は何で作っていますか？（Excel・Word・PowerPoint・専用ソフトなど）",
+"物件資料1枚を作るのに、どのくらい時間がかかりますか？",
+"物件の情報は、どこにありますか？（Excel・PDF・サイトの画面・メモなど）",
+"いま使っている道具を教えてください。（パソコンの種類・メール・LINE・不動産のソフトなど）",
+"この作業で一番困っているのはどこですか？",
+"もし1つだけやめられるなら、どの作業をやめたいですか？",
+"AIを使うことに、不安や使えない決まりはありますか？（お客さんの個人情報を外に出せない等）"
+];
+var KEY="kikitori_tanaka_v1";
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+var box=document.getElementById("qs");
+Q.forEach(function(q,i){
+ var d=document.createElement("div");d.className="q";
+ var l=document.createElement("label");l.textContent=(i+1)+". "+q;
+ var t=document.createElement("textarea");t.value=saved[i]||"";
+ t.addEventListener("input",function(){saved[i]=t.value;localStorage.setItem(KEY,JSON.stringify(saved))});
+ d.appendChild(l);d.appendChild(t);box.appendChild(d);
+});
+document.getElementById("copy").onclick=function(){
+ var s="【田中さん（不動産の営業）聞き取り】\n\n";
+ Q.forEach(function(q,i){s+=(i+1)+". "+q+"\n答え："+(saved[i]||"（未回答）")+"\n\n"});
+ var ok=function(){var m=document.getElementById("done");m.style.visibility="visible";setTimeout(function(){m.style.visibility="hidden"},2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok)}
+ else{var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);ok()}
+};
+</script>
+</body>
+</html>
