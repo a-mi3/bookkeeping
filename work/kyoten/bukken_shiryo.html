@@ -35,6 +35,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function render(){
  var rows=inp.value.split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
  var h="";
+ function yen(l){var c=l.split(/[,\t，、]/);var n=parseInt(String(c[4]||"").replace(/[^0-9]/g,""),10);return isNaN(n)?Infinity:n}
+ rows=rows.map(function(l,i){return{l:l,i:i,y:yen(l)}}).sort(function(a,b){return a.y===b.y?a.i-b.i:(a.y<b.y?-1:1)}).map(function(o){return o.l});
  rows.forEach(function(l){
   var c=l.split(/[,\t，、]/).map(function(x){return x.trim()});
   if(c.length<5){h+='<div class="sheet"><b>読み取れませんでした：</b>'+esc(l)+'<br><span class="note">「物件名,場所,間取り,広さ,賃料,特徴」の順で入れてください</span></div>';return}
