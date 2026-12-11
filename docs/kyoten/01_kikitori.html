@@ -40,13 +40,14 @@ var Q=[
 "もし1つだけやめられるなら、どの作業をやめたいですか？",
 "AIを使うことに、不安や使えない決まりはありますか？（お客さんの個人情報を外に出せない等）"
 ];
+var A=["たぶんメールとLINE","たぶん1日10件、合計1時間","たぶん内見の日程と家賃の交渉","たぶんExcelとWord","たぶん1枚30分","たぶんExcelとPDF","たぶんWindowsのパソコンとメールとLINE","たぶん同じような返信を何度も書くこと","たぶん物件資料づくり","たぶんお客さんの個人情報が心配"];
 var KEY="kikitori_tanaka_v1";
 var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 var box=document.getElementById("qs");
 Q.forEach(function(q,i){
  var d=document.createElement("div");d.className="q";
  var l=document.createElement("label");l.textContent=(i+1)+". "+q;
- var t=document.createElement("textarea");t.value=saved[i]||"";
+ var t=document.createElement("textarea");if(saved[i]===undefined)saved[i]=A[i]||"";t.value=saved[i];
  t.addEventListener("input",function(){saved[i]=t.value;localStorage.setItem(KEY,JSON.stringify(saved))});
  d.appendChild(l);d.appendChild(t);box.appendChild(d);
 });
