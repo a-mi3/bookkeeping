@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>物件資料づくりを楽にする</title>
+<meta name="claude:search" content="物件の情報を貼ると、紹介資料が1物件1枚で出る道具を作るための、コピペ用の文章を載せた1枚の説明ページ。使い方は3行で、右上のコピーボタンで全文をコピーできる。白い背景で文字は大きめ。">
 <style>
 body{background:#fff;color:#111;font:18px/1.7 sans-serif;max-width:860px;margin:0 auto;padding:24px}
 h1{font-size:26px;margin:0 0 12px}
@@ -61,8 +62,8 @@ pre{white-space:pre-wrap;word-break:break-all;font:16px/1.7 sans-serif;margin:48
 document.getElementById("copy").onclick=function(){
  var s=document.getElementById("txt").textContent;
  var ok=function(){var m=document.getElementById("done");m.style.visibility="visible";setTimeout(function(){m.style.visibility="hidden"},2000)};
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok)}
- else{var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);ok()}
+ var fb=function(){var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);ok()};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,fb)}else{fb()}
 };
 </script>
 </body>
